@@ -58,6 +58,15 @@ After building, you can load the `dist/` folder via Chrome/Edge's "Load unpacked
 
 ## 📜 Changelog
 
+#### v2.3.1
+- **Safe cache clearing**: Clearing downloaded models now preserves imported models, the character catalog, and settings. Cache failures are reported instead of being treated as successful clears.
+- **Model update recovery**: Manually checking for updates refreshes the catalog and translations even when the version number has not changed.
+- **Spine 4.2 support**: New models can use Spine 4.2 while existing Spine 4.1 models remain supported.
+- **Updated character catalog**: Includes model data 1.1.4 with 88 characters and 212 costumes, including Pure Santa, Magical Winter, Override Santa, and Miracle Santa. Costumes stay grouped under their existing characters, with names in English, Traditional Chinese, Simplified Chinese, Japanese, and Korean.
+- **What's new**: The popup shows a dismissible update notice once per extension version.
+
+Extension updates and model data updates are separate. Install extension 2.3.1 or later to use the new Spine 4.2 models, then select **Check Model Updates**. Models already deleted by an older version's cache-clearing bug must be imported again from the original files.
+
 #### v2.3.0
 - **WebShop Auto Token Refresh**: Implemented a fully automatic Firebase token refresh interceptor inside the sign-in iframe, keeping WebShop sessions authenticated seamlessly in the background.
 - **Intent-based Account Synchronization**: Refactored the synchronization logic to verify identities and sync accounts instantly upon visiting the WebShop mypage.

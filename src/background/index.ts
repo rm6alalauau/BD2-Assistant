@@ -1,3 +1,5 @@
+import { updateModelCatalog } from '../model-data';
+
 // Interfaces
 interface PetSettings {
     show?: boolean;
@@ -693,57 +695,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (message.type === 'PET_CHECK_MODEL_UPDATES') {
         (async () => {
             try {
-                const configBaseUrl = 'https://assistant.thebd2pulse.com/config/';
-                const reqHeaders = { 'X-BD2-Client': 'BD2-Assistant-Extension' };
-
-                // 1. Fetch Remote Version
-                const versionRes = await fetch(`${configBaseUrl}version.json`, { cache: 'no-store', headers: reqHeaders });
-                if (!versionRes.ok) throw new Error(`HTTP ${versionRes.status}`);
-                const remoteVersion = await versionRes.json();
-
-                // 2. Compare Local Version
-                const localStore = await chrome.storage.local.get(['configVersion', 'modelsData']);
-                const localVersionVal = localStore.configVersion || '0.0.0';
-
-                if (remoteVersion.version !== localVersionVal || !localStore.modelsData) {
-                    console.log(`[Background] Updating config from ${localVersionVal} to ${remoteVersion.version}`);
-
-                    // 3. Fetch New Configs
-                    const [modelsRes, charNamesRes, costumeNamesRes] = await Promise.all([
-                        fetch(`${configBaseUrl}models.json`, { cache: 'no-store', headers: reqHeaders }),
-                        fetch(`${configBaseUrl}character_names.json`, { cache: 'no-store', headers: reqHeaders }),
-                        fetch(`${configBaseUrl}costume_names.json`, { cache: 'no-store', headers: reqHeaders })
-                    ]);
-
-                    if (!modelsRes.ok || !charNamesRes.ok || !costumeNamesRes.ok) {
-                        throw new Error('Failed to fetch one or more config files');
-                    }
-
-                    const modelsData = await modelsRes.json();
-                    const characterNames = await charNamesRes.json();
-                    const costumeNames = await costumeNamesRes.json();
-
-                    // 4. Save to Local Storage
-                    await chrome.storage.local.set({
-                        configVersion: remoteVersion.version,
-                        modelsData,
-                        characterNames,
-                        costumeNames
-                    });
-
-                    sendResponse({
-                        success: true,
-                        updated: true,
-                        version: remoteVersion.version
-                    });
-                } else {
-                    console.log(`[Background] Config is already up to date (${localVersionVal})`);
-                    sendResponse({
-                        success: true,
-                        updated: false,
-                        version: localVersionVal
-                    });
-                }
+                sendResponse(await updateModelCatalog(chrome.storage.local, fetch, message.force === true));
             } catch (error) {
                 console.error('[Background] PET_CHECK_MODEL_UPDATES Error:', error);
                 sendResponse({ success: false, error: String(error) });

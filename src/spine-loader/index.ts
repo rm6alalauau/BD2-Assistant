@@ -1,4 +1,6 @@
 import { SpinePlayer } from '@esotericsoftware/spine-player';
+import { SpinePlayer as SpinePlayer42 } from 'spine-player-42';
+import { getSpineRuntime } from './runtime-version';
 import '@esotericsoftware/spine-player/dist/spine-player.css';
 
 
@@ -9,7 +11,7 @@ const MAX_SCALE = 2.0; // User Refined
 let isDragging = false;
 
 // --- Player State (Moved to Top) ---
-let currentPlayer: SpinePlayer | null = null;
+let currentPlayer: SpinePlayer | SpinePlayer42 | null = null;
 let manualSpinner: HTMLElement | null = null;
 let lockMove = false;
 let lockZoom = false;
@@ -626,7 +628,8 @@ async function loadSpine(
         // console.log('[DEBUG] Final SpinePlayer config:', { atlasUrl: config.atlasUrl, binaryUrl: config.binaryUrl, jsonUrl: config.jsonUrl, animation: config.animation, hasRawDataURIs: !!config.rawDataURIs });
 
         try {
-            new SpinePlayer(container, config);
+            const Player = getSpineRuntime(rawDataURIs, isJsonSkel) === '4.2' ? SpinePlayer42 : SpinePlayer;
+            new Player(container, config);
         } catch (e: any) {
             if (container) container.style.opacity = '1'; // Restore opacity on constructor crash
             manualSpinner?.remove();

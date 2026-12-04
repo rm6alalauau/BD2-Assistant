@@ -1,3 +1,6 @@
+import { normalizeModelCatalog } from '../model-data';
+import { setupReleaseNotes, getCacheMessages } from './release-notes';
+
 // Popup Logic
 console.log('Popup script loaded');
 
@@ -373,6 +376,7 @@ let costumeNames: Record<string, Record<string, Record<string, string>>> = {};
 let cachedCostumes: Set<string> = new Set();
 
 function updateUILanguage(lang: string) {
+    setupReleaseNotes(lang);
     const strings = UI_STRINGS[lang] || UI_STRINGS['en'];
     if (lblShow) lblShow.textContent = strings.show;
     if (lblLockMove) lblLockMove.textContent = strings.lockMove;
@@ -729,7 +733,7 @@ async function loadModelsData() {
     try {
         const local = await chrome.storage.local.get('modelsData');
         if (local.modelsData && Object.keys(local.modelsData).length > 0) {
-            modelsData = local.modelsData;
+            modelsData = normalizeModelCatalog(local.modelsData);
             success = true;
         }
     } catch (e) {
@@ -739,7 +743,7 @@ async function loadModelsData() {
     if (!success) {
         try {
             const res = await fetch(chrome.runtime.getURL('models.json'));
-            modelsData = await res.json();
+            modelsData = normalizeModelCatalog(await res.json());
             await chrome.storage.local.set({ modelsData });
         } catch (e) {
             console.error('Failed to load bundled models.json', e);
@@ -1128,35 +1132,29 @@ if (characterSearch) {
     });
 }
 
-const clearCacheBtn = document.getElementById('clearCache');
+const clearCacheBtn = document.getElementById('clearCache') as HTMLButtonElement | null;
 if (clearCacheBtn) {
     clearCacheBtn.addEventListener('click', async () => {
-        const confirmClear = confirm('Are you sure you want to clear all downloaded characters?');
-        if (!confirmClear) return;
-
-        clearCacheBtn.textContent = 'Clearing...';
-
-        // Clear local models
-        chrome.storage.local.remove(['localModels'], () => {
-            customSpineModels = [];
-        });
-
-        // Send to Active Tab (Bridge)
-        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-        if (tab && tab.id) {
-            chrome.tabs.sendMessage(tab.id, { type: 'PET_CLEAR_CACHE' }, (_response) => {
-                if (chrome.runtime.lastError) {
-                    console.warn('Could not send clear cache message', chrome.runtime.lastError);
-                    alert('Could not connect to the page. Please refresh the web page and try again.');
-                    clearCacheBtn.textContent = 'Clear DLC Cache 🗑️';
-                } else {
-                    setTimeout(() => {
-                        alert('Cache cleared! Page will now reload.');
-                        chrome.tabs.reload(tab.id!);
-                        window.close(); // Close popup
-                    }, 500);
-                }
-            });
+        const text = getCacheMessages(language.value);
+        if (!confirm(text.confirm)) return;
+        const originalLabel = clearCacheBtn.innerHTML;
+        clearCacheBtn.disabled = true;
+        clearCacheBtn.textContent = text.clearing;
+        try {
+            const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+            if (!tab?.id) throw new Error('No active page');
+            const result = await chrome.tabs.sendMessage(tab.id, { type: 'PET_CLEAR_CACHE' });
+            if (!result?.success) throw new Error(result?.error || 'Cache clear failed');
+            cachedCostumes.clear();
+            populateCostumes(characterSelect.value, modelSelect.value, language.value);
+            await chrome.tabs.reload(tab.id);
+            alert(text.done);
+        } catch (error) {
+            console.warn('Could not clear downloaded assets', error);
+            alert(text.failed);
+        } finally {
+            clearCacheBtn.disabled = false;
+            clearCacheBtn.innerHTML = originalLabel;
         }
     });
 }
@@ -1377,7 +1375,7 @@ if (checkUpdatesBtn && versionDisplay) {
         updateState = 'checking';
         renderVersionDisplay();
 
-        chrome.runtime.sendMessage({ type: 'PET_CHECK_MODEL_UPDATES' }, (response) => {
+        chrome.runtime.sendMessage({ type: 'PET_CHECK_MODEL_UPDATES', force: true }, (response) => {
             if (chrome.runtime.lastError || !response) {
                 updateState = 'failed';
                 updateError = chrome.runtime.lastError?.message || 'Unknown';

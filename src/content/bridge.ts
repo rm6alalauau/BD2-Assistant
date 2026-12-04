@@ -1,3 +1,5 @@
+import { clearDownloadedAssets, normalizeModelCatalog } from '../model-data';
+
 // bridge.ts
 // Injects the Spine loader and styles into the main world
 // V18.43: Fix rawDataURIs key format - must include atlas base URL
@@ -45,13 +47,6 @@ const openDB = () => new Promise<IDBDatabase>((resolve, reject) => {
     req.onsuccess = () => { _dbInstance = req.result; resolve(req.result); };
     req.onerror = () => reject(req.error);
 });
-
-const closeDB = () => {
-    if (_dbInstance) {
-        _dbInstance.close();
-        _dbInstance = null;
-    }
-};
 
 const getAsset = async (key: string): Promise<Blob | null> => {
     const db = await openDB();
@@ -119,7 +114,7 @@ const loadModelsData = async () => {
     try {
         modelsData = {};
         if (rawd?.characters) {
-            rawd.characters.forEach((c: any) => {
+            normalizeModelCatalog(rawd).characters.forEach((c: any) => {
                 if (c.costumes) {
                     c.costumes.forEach((cos: any) => {
                         modelsData[cos.id] = cos;
@@ -1341,25 +1336,12 @@ if (!canInject()) {
                 }
 
                 if (message.type === 'PET_CLEAR_CACHE') {
-                    // console.log('[Pet Bridge] Clearing Cache Request Received');
-                    // Close the cached DB connection first so deleteDatabase can proceed
-                    closeDB();
-                    const req = indexedDB.deleteDatabase(DB_NAME);
-                    req.onblocked = () => {
-                        // If still blocked (e.g. other tabs), force reload anyway
-                        console.warn('[Pet Bridge] deleteDatabase blocked, reloading anyway');
+                    openDB().then(clearDownloadedAssets).then(() => {
                         sendResponse({ success: true });
-                        location.reload();
-                    };
-                    req.onsuccess = () => {
-                        // console.log('[Pet Bridge] Database deleted successfully');
-                        sendResponse({ success: true });
-                        location.reload();
-                    };
-                    req.onerror = () => {
-                        // console.error('[Pet Bridge] Failed to delete database');
-                        sendResponse({ success: false });
-                    };
+                    }).catch((error) => {
+                        console.error('[Pet Bridge] Failed to clear downloaded assets', error);
+                        sendResponse({ success: false, error: String(error) });
+                    });
                     return true;
                 }
 

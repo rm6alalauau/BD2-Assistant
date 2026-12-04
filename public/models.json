@@ -415,6 +415,12 @@
                     "name": "Pool Party",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "000396",
+                    "name": "Deliberate Ace",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
                 }
             ]
         },
@@ -589,6 +595,12 @@
                     "name": "Bikini Agent",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "001092",
+                    "name": "Crimson Lotus",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
                 }
             ]
         },
@@ -643,6 +655,12 @@
                 {
                     "id": "001207",
                     "name": "Maid Name R",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "001297",
+                    "name": "Sweet Temptation",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
                 }
@@ -747,6 +765,12 @@
                     "name": "New Hire",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "003392",
+                    "name": "Lucky Bikini",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
                 }
             ]
         },
@@ -785,6 +809,13 @@
                     "name": "Reclaimed Destiny",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "003502",
+                    "name": "Pure Santa",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/",
+                    "spineVersion": "4.2"
                 }
             ]
         },
@@ -816,6 +847,13 @@
                     "name": "Retired Legend",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "003694",
+                    "name": "Magical Winter",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/",
+                    "spineVersion": "4.2"
                 }
             ]
         },
@@ -839,6 +877,12 @@
                 {
                     "id": "003703",
                     "name": "Young Lady",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "003793",
+                    "name": "Tender Dream",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
                 }
@@ -866,6 +910,12 @@
                     "name": "Hedonist",
                     "isBuiltIn": true,
                     "src": ""
+                },
+                {
+                    "id": "003803",
+                    "name": "Miracle Rose",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
                 }
             ]
         },
@@ -904,6 +954,12 @@
                     "name": "Bittersweet Bunny",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "004091",
+                    "name": "Herald of Enlightenment",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
                 }
             ]
         },
@@ -921,6 +977,12 @@
                 {
                     "id": "004102",
                     "name": "Innocent Bunny",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "004192",
+                    "name": "Clumsy Wuff",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
                 }
@@ -1166,6 +1228,12 @@
                     "name": "Code Name O",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "060804",
+                    "name": "Naive Lady",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
                 }
             ]
         },
@@ -1183,6 +1251,18 @@
                 {
                     "id": "061002",
                     "name": "B-Rank Idol",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "061092",
+                    "name": "Rising Star",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "061003",
+                    "name": "Sunny Inn Hand",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
                 }
@@ -1227,6 +1307,18 @@
                 {
                     "id": "061305",
                     "name": "Summer Vacation",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "061306",
+                    "name": "Tricky Lover",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "061392",
+                    "name": "Butterfly Dream",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
                 }
@@ -1331,6 +1423,12 @@
                     "name": "Comeback Idol",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "065193",
+                    "name": "Forever Mascot",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
                 }
             ]
         },
@@ -1413,6 +1511,12 @@
                     "name": "Disciplinary Committee",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "066907",
+                    "name": "Heavenly Guardian Successor",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
                 }
             ]
         },
@@ -1463,6 +1567,12 @@
                     "name": "Boo Ghost",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "067104",
+                    "name": "Combat Medic",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
                 }
             ]
         },
@@ -1482,6 +1592,13 @@
                     "name": "Wind Dancer",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "067203",
+                    "name": "Cheers to Victory",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/",
+                    "spineVersion": "4.2"
                 }
             ]
         },
@@ -1532,6 +1649,12 @@
                     "name": "Acting Archbishop",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "067491",
+                    "name": "True Liberation",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
                 }
             ]
         },
@@ -1551,6 +1674,19 @@
                     "name": "Wild Dog",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "067504",
+                    "name": "Ocean Vanguard",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "067592",
+                    "name": "Override Santa",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/",
+                    "spineVersion": "4.2"
                 }
             ]
         },
@@ -1593,6 +1729,166 @@
                 {
                     "id": "067702",
                     "name": "Granadair: Queen of Gluttis",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                }
+            ]
+        },
+        {
+            "id": "004201",
+            "name": "Palette",
+            "defaultCostumeId": "004201",
+            "costumes": [
+                {
+                    "id": "004201",
+                    "name": "Shattered Dream",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "004202",
+                    "name": "Miracle Violet",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                }
+            ]
+        },
+        {
+            "id": "067801",
+            "name": "Mamonir",
+            "defaultCostumeId": "067801",
+            "costumes": [
+                {
+                    "id": "067801",
+                    "name": "Night of Death",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "067803",
+                    "name": "Miracle Marine",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "067804",
+                    "name": "Miracle Santa",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/",
+                    "spineVersion": "4.2"
+                }
+            ]
+        },
+        {
+            "id": "004301",
+            "name": "Nekyndalia",
+            "defaultCostumeId": "004301",
+            "costumes": [
+                {
+                    "id": "004301",
+                    "name": "Deadeye",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "004302",
+                    "name": "Unraveling Mummy",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                }
+            ]
+        },
+        {
+            "id": "021001",
+            "name": "Ikaruga",
+            "defaultCostumeId": "021001",
+            "costumes": [
+                {
+                    "id": "021001",
+                    "name": "Noble Flame",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                }
+            ]
+        },
+        {
+            "id": "021101",
+            "name": "Kyouka Uzen",
+            "defaultCostumeId": "021101",
+            "costumes": [
+                {
+                    "id": "021101",
+                    "name": "Eternal Chains",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                }
+            ]
+        },
+        {
+            "id": "021201",
+            "name": "Tenka Izumo",
+            "defaultCostumeId": "021201",
+            "costumes": [
+                {
+                    "id": "021201",
+                    "name": "Ame-no-Mitori",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "021291",
+                    "name": "Special Date",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                }
+            ]
+        },
+        {
+            "id": "021301",
+            "name": "Ren Yamashiro",
+            "defaultCostumeId": "021301",
+            "costumes": [
+                {
+                    "id": "021301",
+                    "name": "Lord of the Cosmos",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "021391",
+                    "name": "Role Reversal",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                }
+            ]
+        },
+        {
+            "id": "067901",
+            "name": "Aquila",
+            "defaultCostumeId": "067901",
+            "costumes": [
+                {
+                    "id": "067901",
+                    "name": "Savage Warrior",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                },
+                {
+                    "id": "067902",
+                    "name": "Sealed Desires",
+                    "isBuiltIn": false,
+                    "src": "https://assistant.thebd2pulse.com/"
+                }
+            ]
+        },
+        {
+            "id": "068001",
+            "name": "Valze",
+            "defaultCostumeId": "068001",
+            "costumes": [
+                {
+                    "id": "068001",
+                    "name": "Night of Betrayal",
                     "isBuiltIn": false,
                     "src": "https://assistant.thebd2pulse.com/"
                 }

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "__MSG_extensionDescription__",
   "default_locale": "en",
   "permissions": [
@@ -20,7 +20,8 @@
     "https://webshop.browndust2.global/*",
     "https://bd2-webshop-api.bd2.pmang.cloud/*",
     "https://signin.browndust2.global/*",
-    "https://securetoken.googleapis.com/*"
+    "https://securetoken.googleapis.com/*",
+    "https://assistant.thebd2pulse.com/*"
   ],
   "background": {
     "service_worker": "src/background/index.ts",
